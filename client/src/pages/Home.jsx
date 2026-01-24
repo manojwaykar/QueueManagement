@@ -233,11 +233,38 @@ const Home = () => {
             <h4 className="text-white font-medium mb-3">
               Follow Us
             </h4>
-            <div className="flex gap-4 text-lg">
-              <FaGlobe className="p-2 rounded-full bg-gray-800 hover:bg-indigo-600 transition" />
-              <FaInstagram className="p-2 rounded-full bg-gray-800 hover:bg-pink-600 transition" />
-              <FaFacebookF className="p-2 rounded-full bg-gray-800 hover:bg-blue-600 transition" />
-              <FaTwitter className="p-2 rounded-full bg-gray-800 hover:bg-sky-500 transition" />
+            <div className="flex items-center gap-4 mt-2">
+              <a
+                href="#"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-300 hover:bg-indigo-600 hover:text-white transition"
+                aria-label="Website"
+              >
+                <FaGlobe className="text-lg" />
+              </a>
+
+              <a
+                href="#"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-300 hover:bg-pink-600 hover:text-white transition"
+                aria-label="Instagram"
+              >
+                <FaInstagram className="text-lg" />
+              </a>
+
+              <a
+                href="#"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-300 hover:bg-blue-600 hover:text-white transition"
+                aria-label="Facebook"
+              >
+                <FaFacebookF className="text-lg" />
+              </a>
+
+              <a
+                href="#"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-gray-300 hover:bg-sky-500 hover:text-white transition"
+                aria-label="Twitter"
+              >
+                <FaTwitter className="text-lg" />
+              </a>
             </div>
           </div>
 
