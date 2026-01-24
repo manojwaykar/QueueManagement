@@ -8,9 +8,12 @@ const AddService = () => {
   const [form, setForm] = useState({
     name: "",
     type: "bank",
-    location: "",
+    address: "",
+    latitude: "",
+    longitude: "",
     description: "",
-    image: "",
+    image1: "",
+    image2: "",
   });
 
   const handleChange = (e) => {
@@ -28,11 +31,13 @@ const AddService = () => {
     if (form.image2) images.push(form.image2);
 
     try {
-      await api.post("/services", form);  await api.post("/services", {
+      await api.post("/services", {
         name: form.name,
         type: form.type,
-        location: form.location,
-        images: images,
+        address: form.address,
+        latitude: Number(form.latitude),
+        longitude: Number(form.longitude),
+        images,
         description: form.description,
       });
       alert("Service added successfully");
@@ -75,8 +80,28 @@ const AddService = () => {
         </select>
 
         <input
-          name="location"
-          placeholder="Location"
+          name="address"
+          placeholder="Address"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          name="latitude"
+          placeholder="Latitude"
+          type="number"
+          step="any"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          name="longitude"
+          placeholder="Longitude"
+          type="number"
+          step="any"
           className="w-full border p-3 rounded"
           onChange={handleChange}
           required

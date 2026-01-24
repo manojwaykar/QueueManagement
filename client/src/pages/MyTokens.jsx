@@ -61,7 +61,7 @@ const MyTokens = () => {
             </h3>
 
             <p className="text-sm text-gray-500 mb-3">
-              {t.serviceId?.location}
+              {t.serviceId?.address}
             </p>
 
             <p className="text-gray-700">

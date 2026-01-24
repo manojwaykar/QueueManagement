@@ -62,7 +62,11 @@ const ServiceCard = ({ service, onApply }) => {
             <h3 className="text-lg font-semibold text-gray-800">
               {service.name}
             </h3>
-            <p className="text-sm text-gray-500">{service.location}</p>
+            <p className="text-sm text-gray-500">{service.address}</p>
+            <p className="text-xs text-gray-400">
+              Lat: {service.location.coordinates[1]}, 
+              Lng: {service.location.coordinates[0]}
+            </p>
             <p className="text-sm text-indigo-600 capitalize">
               {service.type}
             </p>

@@ -12,53 +12,50 @@ const PREFIX_MAP = {
 // SUPER ADMIN
 export const addService = async (req, res) => {
   try {
-    let { name, type, location, images, description } = req.body;
+    let {
+      name,
+      type,
+      address,
+      latitude,
+      longitude,
+      images,
+      description,
+    } = req.body;
 
-    type = type.toLowerCase();
-
-    const normalizedType = type.toLowerCase();
-    const prefix = PREFIX_MAP[normalizedType];
+    const prefix = PREFIX_MAP[type.toLowerCase()];
 
     if (!prefix) {
-      return res.status(400).json({
-        message: "Invalid service type",
-      });
+      return res.status(400).json({ message: "Invalid service type" });
     }
 
-    //Create service
     const service = await Service.create({
       name,
       type,
-      location,
+      address,
       prefix,
       images: images || [],
       description,
+      location: {
+        type: "Point",
+        coordinates: [longitude, latitude],
+      },
     });
 
-    //AUTO CREATE COUNTERS
-    const counters = await Counter.insertMany([
-      {
-        name: "Counter 1",
-        serviceId: service._id,
-        queueLength: 0,
-      },
-      {
-        name: "Counter 2",
-        serviceId: service._id,
-        queueLength: 0,
-      },
+    await Counter.insertMany([
+      { name: "Counter 1", serviceId: service._id, queueLength: 0 },
+      { name: "Counter 2", serviceId: service._id, queueLength: 0 },
     ]);
 
     res.status(201).json({
       message: "Service & counters created successfully",
       service,
-      counters,
     });
   } catch (error) {
     console.error("ADD SERVICE ERROR:", error);
     res.status(500).json({ error: error.message });
   }
 };
+
 
 // USER
 export const getServices = async (req, res) => {
@@ -71,5 +68,49 @@ export const getServices = async (req, res) => {
   } catch (error) {
     console.error("GET SERVICES ERROR:", error);
     res.status(500).json({ error: error.message });
+  }
+};
+
+
+//Nearby services
+export const getNearbyServices = async (req, res) => {
+  try {
+    const { lat, lng, type, sort } = req.query;
+
+    if (!lat || !lng) {
+      return res.status(400).json({
+        message: "Latitude & Longitude required",
+      });
+    }
+
+    const query = {
+      isActive: true,
+      location: {
+        $near: {
+          $geometry: {
+            type: "Point",
+            coordinates: [Number(lng), Number(lat)],
+          },
+          $maxDistance: 20000, // 20 km
+        },
+      },
+    };
+
+    if (type) {
+      query.type = type;
+    }
+
+    let services = await Service.find(query);
+
+    if (sort === "farthest") {
+      services = services.reverse();
+    }
+
+    res.json(services);
+  } catch (error) {
+    console.error("NEARBY SERVICES ERROR:", error);
+    res.status(500).json({
+      message: "Failed to fetch nearby services",
+    });
   }
 };
