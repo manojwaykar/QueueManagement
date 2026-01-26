@@ -8,6 +8,7 @@ const ServiceCard = ({ service, onApply }) => {
 
   const [index, setIndex] = useState(0);
   const [rating, setRating] = useState(0);
+  const [showFullAddress, setShowFullAddress] = useState(false);
 
   /* AUTO SLIDE */
   useEffect(() => {
@@ -56,22 +57,42 @@ const ServiceCard = ({ service, onApply }) => {
       </div>
 
       {/* CARD CONTENT */}
-      <div className="p-5">
+      <div className="p-5 flex flex-col h-[260px]">
         <div className="flex justify-between items-start">
-          <div>
+          <div className="flex-1 pr-2">
             <h3 className="text-lg font-semibold text-gray-800">
               {service.name}
             </h3>
-            <p className="text-sm text-gray-500">{service.address}</p>
-            <p className="text-xs text-gray-400">
+
+            {/* ADDRESS SECTION */}
+            <div
+              className={`mt-1 text-sm text-gray-500 leading-snug ${
+                showFullAddress
+                  ? "max-h-24 overflow-y-auto"
+                  : "line-clamp-2"
+              }`}
+            >
+              {service.address}
+            </div>
+
+            <button
+              onClick={() => setShowFullAddress(!showFullAddress)}
+              className="text-xs text-indigo-600 hover:underline mt-1"
+            >
+              {showFullAddress ? "Show less" : "Read more"}
+            </button>
+
+            <p className="text-xs text-gray-400 mt-1">
               Lat: {service.location.coordinates[1]}, 
               Lng: {service.location.coordinates[0]}
             </p>
-            <p className="text-sm text-indigo-600 capitalize">
+
+            <p className="text-sm text-indigo-600 capitalize mt-1">
               {service.type}
             </p>
           </div>
 
+          {/* RATING */}
           <div className="flex gap-1">
             {[1, 2, 3].map((star) => (
               <button
@@ -89,9 +110,10 @@ const ServiceCard = ({ service, onApply }) => {
           </div>
         </div>
 
+        {/* BUTTON ALWAYS AT BOTTOM */}
         <button
           onClick={onApply}
-          className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
+          className="mt-auto w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
         >
           Apply for Token
         </button>
