@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://queue-management-two.vercel.app/api",
+  baseURL: "https://queuemanagement-zua1.onrender.com/api",
 });
 
 api.interceptors.request.use((config) => {
